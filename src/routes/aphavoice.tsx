@@ -33,8 +33,6 @@ const GITHUB = "https://github.com/varrelkusuma/AphaVoice";
 const HUGGINGFACE = "https://huggingface.co/varrelkusuma/AphaVoice";
 const PAPER =
   "https://drive.google.com/file/d/1OiwyrWNNmsclzk7zCmcAKJA-mKWGMu4Y/view?usp=sharing";
-const FIGURE =
-  "https://res.cloudinary.com/dwgwif5hc/image/upload/v1781012643/AphaVoice-TTS_inbjkx.jpg";
 
 const PROMPT = "I want to order a salad with chicken for lunch.";
 const PROMPT2 = "I need a slice of pizza for dinner tonight.";
@@ -85,6 +83,13 @@ const models: {
         prompt: PROMPT,
         tags: ["Accent"],
         src: "/aphavoice/accent/vietnamese.wav",
+      },
+      {
+        id: "arabic-female",
+        label: "Arabic",
+        prompt: PROMPT,
+        tags: ["Accent"],
+        src: "/aphavoice/accent/arabic.wav",
       },
     ],
   },
@@ -217,13 +222,6 @@ function AphaVoicePage() {
         <p>
           Alongside that clinical model, two additional models were built for accent and emotion prosody. This models were built for latent shift experiment, but the checkpoints are given for further research by others.
         </p>
-        <figure className="rounded-lg border border-border bg-white overflow-hidden">
-          <img
-            src={FIGURE}
-            alt="AphaVoice text-to-speech pipeline overview"
-            className="w-full h-auto object-contain"
-          />
-        </figure>
       </section>
 
       <section className="space-y-4">
