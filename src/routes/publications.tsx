@@ -41,6 +41,7 @@ const pubs: Record<string, Pub[]> = {
       focus: "Speech AI",
       year: "2026",
       links: [
+        { label: "Page", href: "/aphavoice" },
         { label: "Code", href: "https://github.com/varrelkusuma/AphaVoice" },
         { label: "Model", href: "https://huggingface.co/varrelkusuma/AphaVoice" },
         { label: "Paper", href: "https://drive.google.com/file/d/1OiwyrWNNmsclzk7zCmcAKJA-mKWGMu4Y/view?usp=sharing" },

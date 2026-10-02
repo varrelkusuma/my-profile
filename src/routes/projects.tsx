@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import {
   Github,
@@ -51,6 +51,7 @@ export type Project = {
   category: string;
   venue?: string; // conference / journal name shown above the pill
   thumbnail?: string; // image URL or imported asset
+  page?: "/aphavoice";
   links?: ProjectLinks;
 };
 
@@ -65,9 +66,11 @@ export const projects: Project[] = [
     category: "Speech AI",
     venue: "IEEE SLT 2026",
     thumbnail: "https://res.cloudinary.com/dwgwif5hc/image/upload/v1781012643/AphaVoice-TTS_inbjkx.jpg",
+    page: "/aphavoice",
     links: {
       github: "https://github.com/varrelkusuma/AphaVoice",
       huggingface: "https://huggingface.co/varrelkusuma/AphaVoice",
+      paper: "https://drive.google.com/file/d/1OiwyrWNNmsclzk7zCmcAKJA-mKWGMu4Y/view?usp=sharing",
     },
   },
   {
@@ -130,24 +133,34 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
         <h3 className="text-lg font-serif font-semibold leading-snug">{project.title}</h3>
         <p className="text-sm text-muted-foreground leading-6 flex-1">{project.description}</p>
-        {linkEntries.length > 0 && (
-          <div className="pt-1">
-            <DropdownMenu>
-              <DropdownMenuTrigger className="inline-flex items-center gap-1.5 text-sm font-medium rounded-md border border-border bg-background px-3 py-1.5 hover:bg-accent transition-colors">
-                Resources
-                <ChevronDown className="w-3.5 h-3.5" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start">
-                {linkEntries.map(({ key, href, label, icon: LinkIcon }) => (
-                  <DropdownMenuItem key={key} asChild>
-                    <a href={href} target="_blank" rel="noreferrer" className="cursor-pointer">
-                      <LinkIcon className="w-4 h-4" />
-                      {label}
-                    </a>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+        {(project.page || linkEntries.length > 0) && (
+          <div className="pt-1 flex flex-wrap gap-2">
+            {project.page && (
+              <Link
+                to={project.page}
+                className="inline-flex items-center gap-1.5 text-sm font-medium rounded-md border border-border bg-background px-3 py-1.5 no-underline hover:bg-accent transition-colors"
+              >
+                Audio samples →
+              </Link>
+            )}
+            {linkEntries.length > 0 && (
+              <DropdownMenu>
+                <DropdownMenuTrigger className="inline-flex items-center gap-1.5 text-sm font-medium rounded-md border border-border bg-background px-3 py-1.5 hover:bg-accent transition-colors">
+                  Resources
+                  <ChevronDown className="w-3.5 h-3.5" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start">
+                  {linkEntries.map(({ key, href, label, icon: LinkIcon }) => (
+                    <DropdownMenuItem key={key} asChild>
+                      <a href={href} target="_blank" rel="noreferrer" className="cursor-pointer">
+                        <LinkIcon className="w-4 h-4" />
+                        {label}
+                      </a>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </div>
         )}
       </div>
