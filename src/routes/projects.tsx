@@ -140,7 +140,7 @@ export function ProjectCard({ project }: { project: Project }) {
                 to={project.page}
                 className="inline-flex items-center gap-1.5 text-sm font-medium rounded-md border border-border bg-background px-3 py-1.5 no-underline hover:bg-accent transition-colors"
               >
-                Audio samples →
+                Demo Page →
               </Link>
             )}
             {linkEntries.length > 0 && (

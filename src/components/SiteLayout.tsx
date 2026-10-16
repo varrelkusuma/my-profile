@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { MapPin, Mail, Twitter, Linkedin, FileUser } from "lucide-react";
+import { MapPin, Mail, Linkedin, FileUser, GraduationCap } from "lucide-react";
 import type { ReactNode } from "react";
 import profilePic from '../assets/profile.jpg';
 
@@ -53,11 +53,19 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 shrink-0 text-muted-foreground" />
-                <a href="mailto:al-varrel.kusuma25@imperial.ac.uk">Email</a>
+                <a href="mailto:varrelkusuma@proton.me">Email</a>
               </li>
               <li className="flex items-center gap-2">
                 <Linkedin className="w-4 h-4 shrink-0 text-muted-foreground" />
                 <a href="https://linkedin.com/in/varrelkusuma/" target="_blank" rel="noreferrer">LinkedIn</a>
+              </li>
+              <li className="flex items-center gap-2">
+                <GraduationCap className="w-4 h-4 shrink-0 text-muted-foreground" />
+                <a href="https://scholar.google.com/citations?hl=en&user=LqLHUXIAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a>
+              </li>
+              <li className="flex items-center gap-2">
+                <GraduationCap className="w-4 h-4 shrink-0 text-muted-foreground" />
+                <a href="https://www.semanticscholar.org/author/Al-Varrel-Putra-Kusuma/2510261175" target="_blank" rel="noreferrer">Semantic Scholar</a>
               </li>
               <li className="flex items-center gap-2">
                 <FileUser className="w-4 h-4 shrink-0 text-muted-foreground" />

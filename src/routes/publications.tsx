@@ -41,10 +41,10 @@ const pubs: Record<string, Pub[]> = {
       focus: "Speech AI",
       year: "2026",
       links: [
-        { label: "Page", href: "/aphavoice" },
+        { label: "Demo", href: "/aphavoice" },
         { label: "Code", href: "https://github.com/varrelkusuma/AphaVoice" },
         { label: "Model", href: "https://huggingface.co/varrelkusuma/AphaVoice" },
-        { label: "Paper", href: "https://drive.google.com/file/d/1OiwyrWNNmsclzk7zCmcAKJA-mKWGMu4Y/view?usp=sharing" },
+        { label: "Paper", href: "https://arxiv.org/abs/2610.14479" },
       ],
       type: "Conference",
       isOral: false, 
@@ -75,7 +75,7 @@ function Publications() {
       <header>
         <h2 className="text-2xl font-serif font-semibold mb-3 pb-2 border-b border-border">Publications</h2>
         <p className="text-sm text-muted-foreground">
-          Selected publications. See <a href="#" className="underline hover:text-foreground transition-colors">Google Scholar</a> for the full list.
+          Selected publications. See <a href="https://scholar.google.com/citations?hl=en&user=LqLHUXIAAAAJ" className="underline hover:text-foreground transition-colors">Google Scholar</a> for the full list.
         </p>
       </header>
 
