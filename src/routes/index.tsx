@@ -9,6 +9,23 @@ export const Route = createFileRoute("/")({
 
 const updates = [
   {
+    date: "Dec 2026",
+    content: (
+      <>
+        New pre-print available on{" "}
+        <a
+          href="https://www.medrxiv.org/content/10.64898/2026.03.20.26348879v2"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-bold text-primary hover:text-primary/80 transition-colors"
+        >
+          medRxiv
+        </a>{" "}
+        for Pneumonia CAD. 🫁
+      </>
+    ),
+  },
+  {
     date: "Oct 2026",
     content: <>Back to Indonesia & MIFX as <strong>Lead Product Growth</strong>. 👨🏻‍💻</>,
   },
@@ -42,29 +59,29 @@ function Home() {
     <article className="space-y-10">
       <section className="space-y-4 text-[15px] leading-7">
         <p>
-          I am a research postgraduate student at Imperial College London. Previously, I worked as Product Manager
-          at several companies (MIFX, Bonza, Pomona) and founded a startup Allure AI (acquired by IDX:TLKM).
+          I am a research postgraduate at Imperial College London. Previously, I worked as Lead Product Manager
+          at different companies companies (MIFX, Bonza, Pomona) and founded a startup Allure AI (acquired by IDX:TLKM).
         </p>
         <p>
-          My research focuses on Speech/Audio AI, Computer Vision, and
-          Multimodal Large Language Models (MLLMs). My main area of research is in healthcare applications.
+          My research focuses on AI Trustworthiness, AI Robustness, and
+          Translational AI. My main area of research is in healthcare applications, specifically medical imaging.
         </p>
       </section>
 
 
       <section>
-        <div className="mb-6 pb-2 border-b border-border">
+        <div className="mb-2 pb-2 border-b border-border">
           <h2 className="text-2xl font-serif font-semibold flex items-center gap-2">
             <CircleCheck className="w-6 h-6 text-primary" />
             Updates
           </h2>
         </div>
 
-        <div className="flex flex-col">
+        <div className="flex flex-col max-h-[280px] overflow-y-auto pr-2">
           {updates.map((update, index) => (
             <div 
               key={index} 
-              className="flex flex-col sm:flex-row gap-1 sm:gap-8 py-4 border-b border-border/50 last:border-0 hover:bg-muted/30 transition-colors rounded-sm px-2 -mx-2"
+              className="flex flex-col sm:flex-row gap-1 sm:gap-8 py-4 border-b border-border/50 last:border-0 hover:bg-muted/30 transition-colors rounded-sm px-2"
             >
               <div className="w-28 shrink-0 text-sm font-medium text-muted-foreground sm:pt-0.5">
                 {update.date}

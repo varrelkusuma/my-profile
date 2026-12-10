@@ -35,6 +35,20 @@ type Pub = {
 const pubs: Record<string, Pub[]> = {
   "2026": [
     {
+      title: "AI-Assisted Pneumonia Detection, Localisation and Report Generation from Chest X-rays",
+      authors: <>Federico E. Boiardi, <strong>Al Varrel Putra Kusuma</strong>, Girija Agarwal, Andrew G. Murchison, Mitchell Chen, Antoine D. Lain, Joram M. Posma</>,
+      venue: "Pre-print (medRxiv)",
+      focus: "Medical Imaging",
+      year: "2026",
+      links: [
+        { label: "Code", href: "https://github.com/fboiardi/Pneumonia-DL-CAD" },
+        { label: "Paper", href: "https://www.medrxiv.org/content/10.64898/2026.03.20.26348879v2" },
+      ],
+      isOral: false, 
+      isPeerReviewed: false,
+      isFirstAuthor: false,
+    },
+    {
       title: "AphaVoice: Text-to-Speech Model for Aphasia Patient Simulation",
       authors: <><strong>Al Varrel Putra Kusuma</strong>, Fernando Bello, Joshua Brown</>,
       venue: "IEEE SLT 2026",

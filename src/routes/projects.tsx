@@ -70,7 +70,7 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/varrelkusuma/AphaVoice",
       huggingface: "https://huggingface.co/varrelkusuma/AphaVoice",
-      paper: "https://drive.google.com/file/d/1OiwyrWNNmsclzk7zCmcAKJA-mKWGMu4Y/view?usp=sharing",
+      paper: "https://arxiv.org/pdf/2610.14479",
     },
   },
   {
