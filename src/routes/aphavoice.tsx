@@ -31,14 +31,17 @@ export const Route = createFileRoute("/aphavoice")({
 
 const GITHUB = "https://github.com/varrelkusuma/AphaVoice";
 const HUGGINGFACE = "https://huggingface.co/varrelkusuma/AphaVoice";
-const PAPER =
-  "https://drive.google.com/file/d/1OiwyrWNNmsclzk7zCmcAKJA-mKWGMu4Y/view?usp=sharing";
+const PAPER = "https://arxiv.org/abs/2610.14479";
 
 const PROMPT = "I want to order a salad with chicken for lunch.";
 const PROMPT2 = "I need a slice of pizza for dinner tonight.";
+const PROMPT3 = "My mom will be here in an hour.";
+const PROMPT4 = "But family but really uh painful.";
+const PROMPT5 = "I think I'm I was embar I was even I'm embarrassed uh to communicate.";
+const PROMPT6 = "Um she um the mother was wants him to use an umbrella.";
 
 const models: {
-  id: "accent" | "emotion" | "aphasia";
+  id: "accent" | "emotion" | "aphasia" | "latent shift";
   label: string;
   summary: string;
   clips: AudioClip[];
@@ -150,6 +153,34 @@ const models: {
         src: "/aphavoice/aphasia/male-2.wav",
       },
       {
+        id: "male-model-3",
+        label: "Male Model",
+        prompt: PROMPT3,
+        tags: ["Aphasia"],
+        src: "/aphavoice/aphasia/male-3.wav",
+      },
+      {
+        id: "male-model-4",
+        label: "Male Model",
+        prompt: PROMPT4,
+        tags: ["Aphasia"],
+        src: "/aphavoice/aphasia/male-4.wav",
+      },
+      {
+        id: "male-model-5",
+        label: "Male Model",
+        prompt: PROMPT5,
+        tags: ["Aphasia"],
+        src: "/aphavoice/aphasia/male-5.wav",
+      },
+      {
+        id: "male-model-6",
+        label: "Male Model",
+        prompt: PROMPT6,
+        tags: ["Aphasia"],
+        src: "/aphavoice/aphasia/male-6.wav",
+      },
+      {
         id: "female-model",
         label: "Female Model",
         prompt: PROMPT,
@@ -162,6 +193,126 @@ const models: {
         prompt: PROMPT2,
         tags: ["Aphasia"],
         src: "/aphavoice/aphasia/female-2.wav",
+      },
+      {
+        id: "female-model-3",
+        label: "Female Model",
+        prompt: PROMPT3,
+        tags: ["Aphasia"],
+        src: "/aphavoice/aphasia/female-3.wav",
+      },
+      {
+        id: "female-model-4",
+        label: "Female Model",
+        prompt: PROMPT4,
+        tags: ["Aphasia"],
+        src: "/aphavoice/aphasia/female-4.wav",
+      },
+      {
+        id: "female-model-5",
+        label: "Female Model",
+        prompt: PROMPT5,
+        tags: ["Aphasia"],
+        src: "/aphavoice/aphasia/female-5.wav",
+      },
+      {
+        id: "female-model-6",
+        label: "Female Model",
+        prompt: PROMPT6,
+        tags: ["Aphasia"],
+        src: "/aphavoice/aphasia/female-6.wav",
+      },
+    ],
+  },
+  {
+    id: "latent shift",
+    label: "Latent Shift",
+    summary:
+      "Baseline model aphasia with added latent shift vectors to simulate accent and emotion.",
+    clips: [
+      {
+        id: "shift-female-baseline",
+        label: "Baseline Model",
+        prompt: PROMPT,
+        tags: ["Female"],
+        src: "/aphavoice/latent-shift/female-original.wav",
+      },
+      {
+        id: "shift-female-korean",
+        label: "Shifted Accent (Korean)",
+        prompt: PROMPT,
+        tags: ["Female"],
+        src: "/aphavoice/latent-shift/female-korean-shifted.wav",
+      },
+      {
+        id: "shift-female-arabic",
+        label: "Shifted Accent (Arabic)",
+        prompt: PROMPT,
+        tags: ["Female"],
+        src: "/aphavoice/latent-shift/female-arabic-shifted.wav",
+      },
+      {
+        id: "shift-female-indian",
+        label: "Shifted Accent (Indian)",
+        prompt: PROMPT,
+        tags: ["Female"],
+        src: "/aphavoice/latent-shift/female-indian-shifted.wav",
+      },
+      {
+        id: "shift-female-angry",
+        label: "Shifted Emotion (Angry)",
+        prompt: PROMPT,
+        tags: ["Female"],
+        src: "/aphavoice/latent-shift/female-angry-shifted.wav",
+      },
+      {
+        id: "shift-female-sad",
+        label: "Shifted Emotion (Sad)",
+        prompt: PROMPT,
+        tags: ["Female"],
+        src: "/aphavoice/latent-shift/female-sad-shifted.wav",
+      },
+      {
+        id: "shift-male-baseline",
+        label: "Baseline Model",
+        prompt: PROMPT,
+        tags: ["Male"],
+        src: "/aphavoice/latent-shift/male-original.wav",
+      },
+      {
+        id: "shift-male-mandarin",
+        label: "Shifted Accent (Mandarin)",
+        prompt: PROMPT,
+        tags: ["Male"],
+        src: "/aphavoice/latent-shift/male-mandarin-shifted.wav",
+      },
+      {
+        id: "shift-male-spanish",
+        label: "Shifted Accent (Spanish)",
+        prompt: PROMPT,
+        tags: ["Male"],
+        src: "/aphavoice/latent-shift/male-spanish-shifted.wav",
+      },
+      {
+        id: "shift-male-vietnamese",
+        label: "Shifted Accent (Vietnamese)",
+        prompt: PROMPT,
+        tags: ["Male"],
+        src: "/aphavoice/latent-shift/male-vietnamese-shifted.wav",
+      },
+      {
+        id: "shift-male-surprise",
+        label: "Shifted Emotion (Surprise)",
+        prompt: PROMPT,
+        tags: ["Male"],
+        src: "/aphavoice/latent-shift/male-surprise-shifted.wav",
+      },
+      {
+        id: "shift-male-sad",
+        label: "Shifted Emotion (Sad)",
+        prompt: PROMPT,
+        tags: ["Male"],
+        src: "/aphavoice/latent-shift/male-sad-shifted.wav",
       },
     ],
   },
@@ -180,9 +331,9 @@ function AphaVoicePage() {
           AphaVoice
         </h2>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          Text-to-speech models for aphasia patient simulation. Research is done by:{" "}
+          Research was done by:{" "}
           <strong className="text-foreground font-medium">Al Varrel Putra Kusuma</strong>, Fernando
-          Bello, Joshua Brown (Imperial College London).
+          Bello, Joshua Brown (Imperial College London). This work was presented at the IEEE Spoken Language Technology Workshop (SLT) 2026.
         </p>
         <div className="flex flex-wrap gap-2 pt-1">
           <a
@@ -220,7 +371,7 @@ function AphaVoicePage() {
           AphaVoice is a specialized Text-to-Speech (TTS) model designed to simulate non-fluent aphasic speech for medical student training and clinical simulation. AphaVoice fine-tunes the non-autoregressive architecture of Matcha-TTS to accurately map the distinct temporal and phonetic dysfluencies characteristic of post-stroke aphasia.
         </p>
         <p>
-          Alongside that clinical model, two additional models were built for accent and emotion prosody. This models were built for latent shift experiment, but the checkpoints are given for further research by others.
+          Alongside that clinical model, two additional models were built for accent and emotion prosody. This models were built for latent shift experiment with the checkpoints given for further research by others.
         </p>
       </section>
 
